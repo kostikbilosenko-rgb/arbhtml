@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbuz OS — Операционная Система Нового Поколения</title>
+    <style>
+        /* Общие настройки стиля в духе Windows 11 / Dark Mode */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* Навигационная панель (В стиле таскбара Win 11) */
+        header {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #10b981; /* Зеленый арбузный акцент */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #ef4444; /* Красный арбузный акцент */
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #10b981;
+        }
+
+        /* Главный блок (Hero Section) */
+        .hero {
+            max-width: 1200px;
+            margin: 80px auto padding;
+            padding: 0 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #10b981, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* КРУТАЯ КНОПКА СКАЧАТЬ */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 16px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Спецификации / Фичи (Скругленные карточки Windows 11) */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Футер */
+        footer {
+            background: #090d16;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer a {
+            color: #64748b;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">
+            🍉 Arbuz <span>OS</span>
+        </div>
+        <nav>
+            <a href="#features">Возможности</a>
+            <a href="https://github.com/kostikbilosenko-rgb/watermelon-os" target="_blank">GitHub</a>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <main class="hero">
+        <h1>Arbuz OS Pro 2026</h1>
+        <p>Быстрая, независимая и безопасная операционная система со встроенным ASUS UEFI BIOS, продвинутым Проводником и поддержкой изолированных .arb приложений.</p>
+        
+        <!-- Кнопка скачивания -->
+        <a href="https://github.com/kostikbilosenko-rgb/watermelon-os" class="download-btn" target="_blank">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Скачать Arbuz OS
+        </a>
+
+        <!-- Блок карточек преимуществ -->
+        <div class="features" id="features">
+            <div class="card">
+                <h3>⚡ ASUS UEFI BIOS</h3>
+                <p>Умная предзагрузочная оболочка EZ Mode v26.04 с автоматическим детектом вашей реальной операционной системы.</p>
+            </div>
+            <div class="card">
+                <h3>🛡️ Экосистема .ARB</h3>
+                <p>Запускайте программы нового формата. Полная изоляция процессов защитит ядро от скрытых винлокеров и троянов.</p>
+            </div>
+            <div class="card">
+                <h3>💼 Встроенный WinRAR</h3>
+                <p>Распаковывайте загруженные архивы прямо внутри встроенного файлового менеджера в один клик.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <p>© 2026 Разработка Arbuz OS Team. Исходный код доступен на <a href="https://github.com/kostikbilosenko-rgb/watermelon-os" target="_blank">GitHub</a>.</p>
+    </footer>
+
+</body>
+</html>
